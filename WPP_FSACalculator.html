@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loops Calculator</title>
+
+<style>
+body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #000, #333);
+    color: white;
+}
+
+nav {
+    background-color: #181818;
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: fixed;
+    top: 0; left: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.logo { 
+    font-size: 22px; 
+    font-weight: bold; 
+    color: #1DB954; 
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background: #1DB954;
+    color: black;
+}
+
+.container {
+    background: #181818;
+    padding: 30px 40px;
+    border-radius: 15px;
+    width: 90%; max-width: 450px;
+    margin: 140px auto;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    background: #222; 
+    color: white;
+    border: 1px solid #333;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+button { 
+    background: #1DB954; 
+    color: black; 
+    font-weight: bold; 
+    cursor: pointer;
+}
+button:hover { background: #1ed760; }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Web Page Project 🎧</div>
+  <ul>
+    <li><a href="index.html"> Home</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+    <h2>Factorial, Sum, Average</h2>
+
+    <input type="number" id="num" placeholder="Enter a positive integer">
+
+    <select id="choice">
+        <option value="factorial">Factorial</option>
+        <option value="sum">Sum</option>
+        <option value="average">Average</option>
+    </select>
+
+    <button onclick="calculate()">Compute</button>
+
+    <div id="result" style="margin-top:15px; font-weight:bold;"></div>
+</div>
+
+<script>
+function formatNumber(x) {
+    return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function calculate() {
+    let n = parseInt(document.getElementById("num").value);
+    let choice = document.getElementById("choice").value;
+
+    if (isNaN(n) || n <= 0) {
+        document.getElementById("result").innerText = "⚠ Please enter a valid positive number.";
+        return;
+    }
+
+    let result;
+    let type = "";
+
+    if (choice === "factorial") {
+        let f = 1;
+        for (let i = 1; i <= n; i++) f *= i;
+        result = f;
+        type = "Factorial";
+    }
+    else if (choice === "sum") {
+        result = (n * (n + 1)) / 2;
+        type = "Sum";
+    }
+    else if (choice === "average") {
+        result = ((n * (n + 1)) / 2) / n;
+        type = "Average";
+    }
+
+    document.getElementById("result").innerText = `${type} of ${n}: ${formatNumber(result)}`;
+}
+</script>
+
+</body>
+</html>

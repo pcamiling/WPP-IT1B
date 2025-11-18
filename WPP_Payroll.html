@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payroll List Manager</title>
+
+<style>
+body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #000, #333);
+    color: white;
+}
+
+nav {
+    background-color: #181818;
+    width: 100%;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1DB954;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background: #1DB954;
+    color: black;
+}
+
+.container {
+    background: #181818;
+    padding: 30px 40px;
+    border-radius: 15px;
+    width: 95%; max-width: 800px;
+    margin: 140px auto;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+input, button {
+    padding: 10px;
+    margin: 6px 4px;
+    border-radius: 8px;
+    background: #222; color: white;
+    border: 1px solid #333;
+}
+
+input { width: calc(22% - 8px); }
+button { background: #1DB954; color: black; font-weight: bold; cursor: pointer; }
+button:hover { background: #1ed760; }
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    text-align: center;
+}
+th, td {
+    padding: 10px;
+    border: 1px solid #333;
+}
+th { background-color: #1DB954; color: black; }
+td { background-color: #222; }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Web Page Project 🎧</div>
+  <ul>
+    <li><a href="index.html"> Home</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+    <h2>Payroll List Manager</h2>
+
+    <div style="margin-bottom: 10px;">
+        <input type="text" id="empName" placeholder="Employee Name">
+        <input type="number" id="daysWorked" placeholder="Days Worked">
+        <input type="number" id="dailyRate" placeholder="Daily Rate">
+        <input type="number" id="deduction" placeholder="Deduction Amount">
+    </div>
+
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="deleteEmployee()">Delete Employee</button>
+
+    <table id="payrollTable">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Employee Name</th>
+                <th>Days Worked</th>
+                <th>Daily Rate</th>
+                <th>Gross Pay</th>
+                <th>Deduction Amount</th>
+                <th>Net Pay</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+let payrollList = [];
+
+function formatNumber(x) {
+    return Number(x).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function addEmployee() {
+    const name = document.getElementById('empName').value;
+    const days = parseFloat(document.getElementById('daysWorked').value);
+    const rate = parseFloat(document.getElementById('dailyRate').value);
+    const deduction = parseFloat(document.getElementById('deduction').value);
+
+    if (!name || isNaN(days) || isNaN(rate) || isNaN(deduction)) {
+        alert("⚠ Please fill out all fields correctly.");
+        return;
+    }
+
+    const gross = days * rate;
+    const net = gross - deduction;
+
+    payrollList.push({ name, days, rate, gross, deduction, net });
+    renderTable();
+
+    // Clear inputs
+    document.getElementById('empName').value = '';
+    document.getElementById('daysWorked').value = '';
+    document.getElementById('dailyRate').value = '';
+    document.getElementById('deduction').value = '';
+}
+
+function deleteEmployee() {
+    if (payrollList.length === 0) {
+        alert("Payroll list is empty!");
+        return;
+    }
+    const lineNo = parseInt(prompt(`Enter the line number (1-${payrollList.length}) to delete:`));
+    if (isNaN(lineNo) || lineNo < 1 || lineNo > payrollList.length) {
+        alert("Invalid line number!");
+        return;
+    }
+    payrollList.splice(lineNo - 1, 1);
+    renderTable();
+}
+
+function renderTable() {
+    const tbody = document.querySelector('#payrollTable tbody');
+    tbody.innerHTML = '';
+
+    payrollList.forEach((emp, index) => {
+        const row = `<tr>
+            <td>${index + 1}</td>
+            <td>${emp.name}</td>
+            <td>${emp.days}</td>
+            <td>₱${formatNumber(emp.rate)}</td>
+            <td>₱${formatNumber(emp.gross)}</td>
+            <td>₱${formatNumber(emp.deduction)}</td>
+            <td>₱${formatNumber(emp.net)}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+</script>
+
+</body>
+</html>
